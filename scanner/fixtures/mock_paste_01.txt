@@ -1,0 +1,4 @@
+Synthetic paste record for training only.
+Fictional local source label: paste-example-01.onion.
+Project Phoenix planning notes were shared in this fictional mock source.
+No real people, credentials, or organizations are represented.

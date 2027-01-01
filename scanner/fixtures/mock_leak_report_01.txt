@@ -1,0 +1,4 @@
+Fictional simulated exposure notice.
+Fictional local source label: report-example-01.onion.
+Acme Corporation and Demo Internal Repository are sample terms in this fabricated report.
+This fixture contains no actual leaked information.

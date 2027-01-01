@@ -1,0 +1,65 @@
+# Local environment and secrets
+.env
+.env.*
+*.env
+.envrc
+!.env.example
+
+# Node dependencies and frontend build output
+node_modules/
+/frontend/dist/
+/coverage/
+/.nyc_output/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Python virtual environments, bytecode, and test/tool caches
+.venv/
+venv/
+env/
+ENV/
+virtualenv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+
+# Local databases and Redis persistence
+*.sqlite*
+*.db
+*.db-*
+dump.rdb
+*.rdb
+appendonly.aof
+*.aof
+appendonlydir/
+
+# Generated reports and exports
+/reports/*
+!/reports/.gitkeep
+exports/
+
+# Logs, temporary files, and operating-system artifacts
+*.log
+logs/
+/tmp/
+/temp/
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Local zero-byte artifact
+/darkwatch
+# Frontend and tool caches
+.vite/
+.cache/

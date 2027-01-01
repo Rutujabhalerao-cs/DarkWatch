@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:darkwatch:scan-result",
+  "title": "DarkWatch local scan result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scan_id",
+    "status",
+    "sources_checked",
+    "matches_found",
+    "findings",
+    "started_at",
+    "completed_at"
+  ],
+  "properties": {
+    "scan_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "status": {
+      "enum": ["running", "completed", "failed"]
+    },
+    "sources_checked": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "matches_found": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "findings": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "scan_id",
+          "keyword_id",
+          "keyword",
+          "source",
+          "detected_at",
+          "severity",
+          "confidence",
+          "snippet"
+        ],
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "scan_id": { "type": "string", "format": "uuid" },
+          "keyword_id": { "type": "string", "format": "uuid" },
+          "keyword": { "type": "string", "minLength": 1, "maxLength": 100 },
+          "source": { "type": "string", "pattern": "^mock-source:[A-Za-z0-9_-]{1,100}$" },
+          "detected_at": { "type": "string", "format": "date-time" },
+          "severity": { "enum": ["low", "medium", "high", "critical"] },
+          "confidence": { "const": "high" },
+          "snippet": { "type": "string", "maxLength": 240 }
+        }
+      }
+    },
+    "error": { "type": "string", "maxLength": 200 },
+    "started_at": { "type": "string", "format": "date-time" },
+    "completed_at": { "type": "string", "format": "date-time" }
+  }
+}
